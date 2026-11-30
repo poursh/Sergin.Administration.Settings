@@ -41,18 +41,18 @@ public class Translation : AggregateRoot<TranslationId>
     }
 }
 
-public sealed record TranslationId(Guid Value);
+public sealed record TranslationId(Guid Value) : IValueObject<Guid>;
 
 /// <summary>The <see cref="TextKey"/> a translation is for, as stored: the catalog may no longer declare it.</summary>
-public sealed record TranslationKey(string Value)
+public sealed record TranslationKey(string Value) : IValueObject<string>
 {
     public const int MaxLength = TextKey.MaxLength;
 }
 
-public sealed record TranslationText(string Value)
+public sealed record TranslationText(string Value) : IValueObject<string>
 {
     public const int MaxLength = 4000;
 }
 
 /// <summary>The English default a translation was made from.</summary>
-public sealed record SourceText(string Value);
+public sealed record SourceText(string Value) : IValueObject<string>;

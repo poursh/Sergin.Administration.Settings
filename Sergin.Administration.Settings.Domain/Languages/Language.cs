@@ -85,10 +85,10 @@ public class Language : AggregateRoot<LanguageId>
     }
 }
 
-public sealed record LanguageId(Guid Value);
+public sealed record LanguageId(Guid Value) : IValueObject<Guid>;
 
 /// <summary>A culture code as given; <see cref="Normalise"/> turns it into the name .NET knows the culture by.</summary>
-public sealed record CultureName(string Value)
+public sealed record CultureName(string Value) : IValueObject<string>
 {
     public const int MaxLength = 20;
 
@@ -146,7 +146,7 @@ public sealed record CultureName(string Value)
 }
 
 /// <summary>The language's name in its own script ("فارسی").</summary>
-public sealed record LanguageDisplayName(string Value)
+public sealed record LanguageDisplayName(string Value) : IValueObject<string>
 {
     public const int MaxLength = 100;
 }
